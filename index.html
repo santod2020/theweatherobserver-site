@@ -50,6 +50,10 @@ p{margin:0 0 14px;max-width:62ch}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .dev{background:#0b0c0e;border-radius:8px;padding:clamp(4px,.6vw,8px) clamp(4px,.6vw,8px) clamp(7px,1vw,13px);box-shadow:0 1px 0 #34373c inset,0 14px 24px -16px rgba(0,0,0,.55)}
 .dev img{border-radius:2px;width:100%;aspect-ratio:1024/600;object-fit:cover}
+.screen{position:relative;overflow:hidden;border-radius:2px}
+.screen img{opacity:0;transition:opacity 1.2s ease}
+.screen img:not(:first-child){position:absolute;inset:0}
+.screen img.on{opacity:1}
 .unit{position:relative;padding-bottom:14px;isolation:isolate}
 .unit::before,.unit::after{content:"";position:absolute;bottom:2px;width:clamp(16px,2.6%,26px);height:14px;background:linear-gradient(#1c1e21,#08090a);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
 .unit::before{left:9%}
@@ -173,9 +177,14 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
           <a class="btn line" href="#before-you-buy">Questions first?</a>
         </div>
       </div>
-      <figure>
-        <div class="unit"><span class="floor"></span><div class="dev"><img src="img/05-camera-slide-chicago.jpg" alt="The Weather Observer showing the Chicago skyline from a Lake Michigan camera, with a map marking the camera's location beside it" width="1024" height="600"></div></div>
-        <figcaption>The Chicago skyline from a NOAA Great Lakes camera, with its location map and the picture's time.</figcaption>
+      <figure aria-label="The Weather Observer cycling through its images">
+        <div class="unit"><span class="floor"></span><div class="dev"><div class="screen">
+            <img class="on" src="img/05-camera-slide-chicago.jpg" alt="The Weather Observer showing the Chicago skyline from a Lake Michigan camera, with a map marking the camera's location" width="1024" height="600">
+            <img src="img/01-main-modern.jpg" alt="The modern barograph: seven days of pressure in Portland, Maine, with a deep dip on Monday" width="1024" height="600" decoding="async">
+            <img src="img/10a-storm-mode-local-radar.jpg" alt="Local radar for Melbourne, Florida, showing rain over the Florida peninsula" width="1024" height="600" decoding="async">
+            <img src="img/31-regional-satellite-northeast.jpg" alt="Regional satellite over the northeastern United States at night" width="1024" height="600" decoding="async">
+            <img src="img/32-station-plots-portland.jpg" alt="Station plots along the Maine coast around Portland, with temperature, dew point, wind and pressure" width="1024" height="600" decoding="async">
+        </div></div></div>
       </figure>
     </div>
   </section>
@@ -188,19 +197,16 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
         <p>Read every active alert and the outlooks too, and what NWS meteorologists are thinking about today's storms.</p>
         <div class="car" aria-roledescription="carousel" aria-label="Maps and images on The Weather Observer">
           <div class="track" tabindex="0">
-          <figure class="slide"><div class="dev"><img src="img/21-satellite-night.jpg" alt="GOES-East satellite image of North America at night, with city lights showing beneath the clouds" width="1024" height="600" loading="lazy"></div><figcaption>Satellite, here at night with city lights showing beneath the clouds.</figcaption></figure>
-          <figure class="slide"><div class="dev"><img src="img/25-regional-satellite-northeast.jpg" alt="A frame of the regional satellite loop over the northeastern United States at night, with city lights beneath the clouds" width="1024" height="600" loading="lazy"></div><figcaption>The regional satellite loop, here over the Northeast.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/30-globe-east-night.jpg" alt="The GOES-East full-disk satellite image of the Americas at night" width="1024" height="600" loading="lazy"></div><figcaption>The whole globe from GOES-East, here at night.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/20-national-radar.jpg" alt="National radar for the lower 48 with warning types listed across the top" width="1024" height="600" loading="lazy"></div><figcaption>National radar for the lower 48.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/11b-surface-map.jpg" alt="The national surface map with fronts, highs and lows, and areas of rain and snow" width="1024" height="600" loading="lazy"></div><figcaption>The surface analysis: fronts, highs and lows, and where rain and snow are falling.</figcaption></figure>
-          <figure class="slide"><div class="dev"><img src="img/10a-storm-mode-local-radar.jpg" alt="Local radar for Melbourne, Florida, showing rain over the Florida peninsula" width="1024" height="600" loading="lazy"></div><figcaption>Local radar, here from Melbourne, Florida.</figcaption></figure>
-          <figure class="slide"><div class="dev"><img src="img/10b-storm-mode-station-plots.jpg" alt="Station plots across Florida and the Gulf Coast showing temperature, dew point, wind and pressure" width="1024" height="600" loading="lazy"></div><figcaption>Station plots: temperature, dew point, wind and pressure at each reporting station.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/23-500mb-vorticity.jpg" alt="The 500 mb chart of upper-level winds and vorticity over North America" width="1024" height="600" loading="lazy"></div><figcaption>The 500 mb chart: the upper-level winds and spin that steer storms.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/22-radiosonde-gray-me.jpg" alt="A weather balloon sounding from Gray, Maine, with a pinch-to-zoom hint" width="1024" height="600" loading="lazy"></div><figcaption>A weather balloon sounding from Gray, Maine. Pinch to zoom into the full chart.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/11-choose-images.jpg" alt="The Choose Images screen with twelve products, including satellite, radiosonde, national radar, 500 mb vorticity, lightning and storm reports" width="1024" height="600" loading="lazy"></div><figcaption>Choose from twelve: satellite, national radar, lightning, storm reports, 500 mb vorticity, weather balloon soundings and more.</figcaption></figure>
           </div>
           <div class="carbar">
             <button type="button" class="cbtn" data-dir="-1" aria-label="Previous image">&#8592;</button>
-            <span class="count" aria-live="polite">1 of 9</span>
+            <span class="count" aria-live="polite">1 of 6</span>
             <button type="button" class="cbtn" data-dir="1" aria-label="Next image">&#8594;</button>
           </div>
         </div>
@@ -428,6 +434,19 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
       auto = setInterval(() => { if (!document.getElementById('v-home').hidden) go(idx() + 1); }, 6000);
       track.addEventListener('pointerdown', stop);
     }
+  }
+
+
+  const screen = document.querySelector('.screen');
+  if (screen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const shots = [...screen.querySelectorAll('img')];
+    let at = 0;
+    setInterval(() => {
+      if (document.getElementById('v-home').hidden) return;
+      shots[at].classList.remove('on');
+      at = (at + 1) % shots.length;
+      shots[at].classList.add('on');
+    }, 5500);
   }
 
   window.addEventListener('hashchange', show);
