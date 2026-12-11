@@ -65,6 +65,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .hero{position:relative;overflow:hidden}
 .sheet{position:relative;border-radius:10px;padding:clamp(18px,3vw,40px) clamp(16px,3vw,40px) clamp(56px,6vw,84px);overflow:hidden}
 .sheet .unit{position:relative;z-index:1}
+.sheet.inset{padding:clamp(16px,2.6vw,34px)}
 .sheet svg.trace{position:absolute;left:0;right:0;bottom:6px;width:100%;height:clamp(50px,6vw,80px);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero p.lead{font-size:clamp(17px,1.5vw,19px);margin-top:20px}
@@ -199,7 +200,7 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
         <p>Read every active alert and the outlooks too, and what NWS meteorologists are thinking about today's storms.</p>
         <div class="car" aria-roledescription="carousel" aria-label="Maps and images on The Weather Observer">
           <div class="track" tabindex="0">
-          <figure class="slide"><div class="dev"><img src="img/30-globe-east-night.jpg" alt="The GOES-East full-disk satellite image of the Americas at night" width="1024" height="600" loading="lazy"></div><figcaption>The whole globe from GOES-East, here at night.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/34-globe-east-day.jpg" alt="The GOES-East full-disk satellite image of the Americas at midday, with clouds across North and South America and the Atlantic" width="1024" height="600" loading="lazy"></div><figcaption>The whole hemisphere from GOES-East, the Americas at midday.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/20-national-radar.jpg" alt="National radar for the lower 48 with warning types listed across the top" width="1024" height="600" loading="lazy"></div><figcaption>National radar for the lower 48.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/11b-surface-map.jpg" alt="The national surface map with fronts, highs and lows, and areas of rain and snow" width="1024" height="600" loading="lazy"></div><figcaption>The surface analysis: fronts, highs and lows, and where rain and snow are falling.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/23-500mb-vorticity.jpg" alt="The 500 mb chart of upper-level winds and vorticity over North America" width="1024" height="600" loading="lazy"></div><figcaption>The 500 mb chart: the upper-level winds and spin that steer storms.</figcaption></figure>
@@ -248,7 +249,7 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
     <div class="wrap stackd">
       <div class="txt">
         <h2>Then see it on camera</h2>
-        <p>The Weather Observer can show you more than 20,000 public weather cameras, and we're adding more. Filter them to find the dramatic weather happening right now:</p>
+        <p>The Weather Observer can show you more than 20,000 public weather cameras, and we're adding more. Filter them to see what the weather is doing right now, from storms to sunsets:</p>
         <ul class="kinds" aria-label="What Weather Now looks for">
           <li>Sunrise and sunset</li><li>Thunderstorms</li><li>Fog</li><li>Snow falling</li><li>Unusual snow</li><li>Flooding</li><li>Smoke</li>
         </ul>
@@ -261,18 +262,18 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
     </div>
   </section>
 
-  <section class="band paper">
+  <section class="band">
     <div class="wrap duo">
       <div class="half" id="barograph">
         <h2>A barometer for your home</h2>
         <p>The Weather Observer's barometer is a nod to the decorative barometers that once hung in so many homes. Watch the air pressure fall as a storm approaches, on a modern chart or one drawn like a vintage paper chart, and compare it with anywhere else.</p>
-        <figure><div class="dev"><img src="img/02-main-vintage.jpg" alt="A seven-day barograph on vintage yellow chart paper, pressure 30.01 inches and rising, with a deep dip on Monday" width="1024" height="600" loading="lazy"></div><figcaption>Seven days of pressure in Portland, Maine. Monday's storm is the deep dip.</figcaption></figure>
+        <figure><div class="sheet paper inset"><div class="dev"><img src="img/02-main-vintage.jpg" alt="A seven-day barograph on vintage yellow chart paper, pressure 30.01 inches and rising, with a deep dip on Monday" width="1024" height="600" loading="lazy"></div></div><figcaption>Seven days of pressure in Portland, Maine. Monday's storm is the deep dip.</figcaption></figure>
         <a class="more" href="#right-now">See today's trace from Portland</a>
       </div>
       <div class="half" id="places">
         <h2>Your places, always on the screen</h2>
         <p>Keep three weather stations across the top: home, a vacation spot, family in another state, even an ocean buoy. Tap one for its last 24 hours as a table or graphs.</p>
-        <figure><div class="dev"><img src="img/07-station-sheet-mount-washington.jpg" alt="Mount Washington, New Hampshire: 16 degrees, wind west 52 gusting 62, freezing fog and blowing snow, visibility zero, with a 24-hour temperature graph" width="1024" height="600" loading="lazy"></div><figcaption>Mount Washington: 16°F, gusts to 62 mph, freezing fog.</figcaption></figure>
+        <figure><div class="sheet paper inset"><div class="dev"><img src="img/07-station-sheet-mount-washington.jpg" alt="Mount Washington, New Hampshire: 16 degrees, wind west 52 gusting 62, freezing fog and blowing snow, visibility zero, with a 24-hour temperature graph" width="1024" height="600" loading="lazy"></div></div><figcaption>Mount Washington: 16°F, gusts to 62 mph, freezing fog.</figcaption></figure>
       </div>
     </div>
   </section>
