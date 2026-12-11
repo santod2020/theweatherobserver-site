@@ -51,7 +51,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3
 .dev{background:#0b0c0e;border-radius:8px;padding:clamp(4px,.6vw,8px) clamp(4px,.6vw,8px) clamp(7px,1vw,13px);box-shadow:0 1px 0 #34373c inset,0 14px 24px -16px rgba(0,0,0,.55)}
 .dev img{border-radius:2px;width:100%;aspect-ratio:1024/600;object-fit:cover}
 .screen{position:relative;overflow:hidden;border-radius:2px}
-.screen img{opacity:0;transition:opacity 1.2s ease}
+.screen img{opacity:0;transition:opacity .8s ease}
 .screen img:not(:first-child){position:absolute;inset:0}
 .screen img.on{opacity:1}
 .unit{position:relative;padding-bottom:14px;isolation:isolate}
@@ -446,7 +446,7 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
       shots[at].classList.remove('on');
       at = (at + 1) % shots.length;
       shots[at].classList.add('on');
-    }, 5500);
+    }, 3500);
   }
 
   window.addEventListener('hashchange', show);
