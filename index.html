@@ -7,6 +7,13 @@
 <meta name="claude:search" content="A product website for The Weather Observer, a 10-inch weather display for a shelf that shows what the weather is doing now and where. It walks through weather cameras, notable weather across the country, national extremes, a barograph and sharing, with screenshots in device frames on yellow graph-paper bands. A second view shows the latest barograph trace and extremes map, and a third answers buyers' questions.">
 <meta name="description" content="The Weather Observer is a 10-inch weather display for your shelf: the maps meteorologists watch, notable weather and extremes across the country, weather cameras and a barometer. $349 plus $15 shipping, no subscription.">
 <link rel="icon" href="img/logo.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z92W2RZCGF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z92W2RZCGF');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -289,9 +296,15 @@
   window.onPayPal = () => { payLoaded = true; renderPay(); };
   window.payFailed = () => { document.querySelector('.paynote').hidden = false; };
 
+  let lastView = null;
   const show = () => {
     const h = location.hash.slice(1);
     const view = views.includes(h) ? h : 'home';
+    // Google Analytics only sees the first page load, so report each switch between Home, Right now and Before you buy.
+    if (lastView && view !== lastView && typeof gtag === 'function') {
+      gtag('event', 'page_view', { page_title: { 'home': 'Home', 'right-now': 'Right now', 'before-you-buy': 'Before you buy' }[view], page_location: location.href });
+    }
+    lastView = view;
     views.forEach(v => { document.getElementById('v-' + v).hidden = v !== view; });
     links.forEach(a => { if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     clearInterval(timer);
