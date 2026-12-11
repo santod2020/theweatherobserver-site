@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weather Observer</title>
+<meta name="claude:search" content="A product website for The Weather Observer, a 10-inch weather display for a shelf that shows what the weather is doing now and where. It walks through weather cameras, notable weather across the country, national extremes, a barograph and sharing, with screenshots in device frames on yellow graph-paper bands. A second view shows the latest barograph trace and extremes map, and a third answers buyers' questions.">
+<meta name="description" content="The Weather Observer is a 10-inch weather display for your shelf: the maps meteorologists watch, notable weather and extremes across the country, weather cameras and a barometer. $349 plus $15 shipping, no subscription.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product site for weather hobbyists, confident and plain
+   IDEA the logo's yellow barograph paper with its red pressure trace; the device sits on it like a shelf
+   PICTURE the display itself, framed as a 10-inch screen on a stand, showing a real camera and its radar map
+   COLOUR graph-paper yellow fields, ink near-black, trace red as the one accent; white by day, charcoal at night
+   TYPE Archivo 800 display + Roboto (the device's own face)
+   LAYOUT wide: title and price left, device right on paper; 720px: stacked, device full width; phone: title, device, order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--ink:light-dark(#15171a,#eeeeea);--soft:light-dark(#4a4f57,#b4b8bf);--rule:light-dark(#e2e3e6,#2b2f34);--panel:light-dark(#f4f4f2,#1c1f22);--paper:#f4d44a;--grid:rgba(120,90,0,.18);--red:#d4231b;--paperink:#15171a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,5.6vw,72px)}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.paper{background-color:var(--paper);color:var(--paperink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.alt{background:var(--panel)}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;font-size:19px;margin-right:auto}
+.brand img{width:40px;height:40px}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+.top nav a:hover,.top nav a:focus-visible{background:var(--panel)}
+.top nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--red)}
+.top nav a.buy{background:var(--red);color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.dev{background:#0e0f11;border-radius:16px;padding:clamp(6px,1vw,12px);box-shadow:0 1px 0 #3a3d42 inset,0 18px 30px -18px rgba(0,0,0,.55)}
+.dev img{border-radius:5px;width:100%;aspect-ratio:1024/600;object-fit:cover}
+.stand{position:relative;padding-bottom:26px}
+.stand::after{content:"";position:absolute;left:30%;right:30%;bottom:8px;height:18px;background:linear-gradient(#26292d,#0e0f11);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.shelf{height:14px;background:linear-gradient(#3a2a1a,#5a4128);border-radius:2px;box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.paper figcaption{color:#3d3a2c}
+.hero{position:relative;overflow:hidden}
+.hero{padding-bottom:clamp(96px,10vw,140px)}
+.hero svg.trace{position:absolute;left:0;right:0;bottom:8px;width:100%;height:clamp(70px,8vw,110px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);margin-top:20px}
+.points{margin:18px 0 0;padding-left:22px;font-size:18px}
+.points li{margin:4px 0}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
+.price strong{font-family:Archivo,sans-serif;font-size:34px;white-space:nowrap}
+.price span{white-space:nowrap}
+.sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sec.flip{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.sec.flip .txt{order:2}
+.sec .txt h2{margin-bottom:18px}
+.stackd{display:grid;gap:clamp(24px,3vw,40px)}
+.stackd .txt{columns:2 320px;column-gap:48px}
+.stackd .txt h2,.stackd .txt .kinds{column-span:all}
+.stackd .txt p{break-inside:avoid}
+.car{max-width:960px;margin:0 auto;width:100%}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:24px;scrollbar-width:none;border-radius:16px}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.slide{flex:0 0 100%;scroll-snap-align:center}
+.slide figcaption{font-size:16px;text-align:center}
+.carbar{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.cbtn{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.cbtn:hover{background:var(--ink);color:var(--bg)}
+.cbtn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.count{min-width:5em;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trio figure:first-child{grid-column:1/-1}
+figure{margin:0}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px;padding:0;list-style:none}
+.kinds li{padding:5px 12px;border-radius:999px;background:var(--panel);font-size:15px;font-weight:500}
+.alt .kinds li{background:var(--bg)}
+.more{font-weight:700;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.facts h3{margin-bottom:10px}
+.facts p{font-size:16px}
+.order{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center}
+.order .big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(56px,8vw,96px);line-height:1}
+.order ul{margin:16px 0 0;padding-left:20px}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
+.view[hidden]{display:none}
+.now{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:clamp(14px,2vw,24px)}
+.card .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:14px}
+.card .hd span{color:var(--soft);font-size:15px}
+.card img{width:100%;background:#fff;border-radius:6px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.qa{max-width:820px}
+.qa h3{margin:34px 0 8px}
+.qa p{font-size:17px}
+@media(max-width:900px){
+.hero .wrap,.sec,.sec.flip,.order{grid-template-columns:minmax(0,1fr)}
+.sec.flip .txt{order:0}
+.facts{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.pair,.trio{grid-template-columns:minmax(0,1fr)}
+.trio figure:first-child{grid-column:auto}
+.top nav a{padding:8px 9px;font-size:14px}
+.brand span{display:none}
+.price strong{font-size:30px}
+}
+@media(prefers-reduced-motion:no-preference){
+.hero .trace path{stroke-dasharray:3200;stroke-dashoffset:3200;animation:draw 3.2s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="img/logo.png" alt=""><span>The Weather Observer</span></a>
+    <nav aria-label="Main">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#right-now" data-view="right-now">Right now</a>
+      <a href="#before-you-buy" data-view="before-you-buy">Before you buy</a>
+      <a class="buy" href="https://sites.google.com/view/theweatherobserver/pricing">Order</a>
+    </nav>
+  </div>
+</header>
+
+<main id="v-home" class="view">
+
+  <section class="band paper hero">
+    <svg class="trace" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 C80 50 120 40 190 44 S300 26 360 30 S470 14 520 24 S610 100 680 92 S780 30 850 34 S960 50 1010 44 S1120 22 1200 24" fill="none" stroke="#d4231b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <div class="wrap">
+      <div>
+        <h1>The weather, all of it, on your shelf.</h1>
+        <p class="lead">The Weather Observer shows what the weather is doing now and where.</p>
+        <ul class="points">
+          <li>10-inch touchscreen, ready to plug in</li>
+          <li>No subscription, nothing to mount</li>
+          <li>Software updates included</li>
+        </ul>
+        <div class="price">
+          <strong>$349</strong><span>plus $15 shipping</span>
+        </div>
+        <div class="price">
+          <a class="btn" href="https://sites.google.com/view/theweatherobserver/pricing">Order now</a>
+          <a class="btn line" href="#before-you-buy">Questions first?</a>
+        </div>
+      </div>
+      <figure>
+        <div class="stand"><div class="dev"><img src="img/05-camera-slide-chicago.jpg" alt="The Weather Observer showing the Chicago skyline from a Lake Michigan camera, with a map marking the camera's location beside it" width="1024" height="600"></div></div>
+        <div class="shelf"></div>
+        <figcaption>The Chicago skyline from a NOAA Great Lakes camera, with its location map and the picture's time.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="maps">
+    <div class="wrap stackd">
+      <div class="txt">
+        <h2>See what meteorologists are watching</h2>
+        <p>The Weather Observer rotates through the maps and images NWS meteorologists use to size up the weather right now: radar, satellite, lightning, the surface analysis, station plots, upper-air charts and weather balloon soundings. Choose the ones you want from twelve national and local products.</p>
+        <p>Read every active alert and the outlooks too, and what NWS meteorologists are thinking about today's storms.</p>
+      </div>
+      <div class="car" aria-roledescription="carousel" aria-label="Maps and images on The Weather Observer">
+        <div class="track" tabindex="0">
+          <figure class="slide"><div class="dev"><img src="img/21-satellite-night.jpg" alt="GOES-East satellite image of North America at night, with city lights showing beneath the clouds" width="1024" height="600" loading="lazy"></div><figcaption>Satellite, here at night with city lights showing beneath the clouds.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/25-regional-satellite-northeast.jpg" alt="A frame of the regional satellite loop over the northeastern United States at night, with city lights beneath the clouds" width="1024" height="600" loading="lazy"></div><figcaption>The regional satellite loop, here over the Northeast.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/20-national-radar.jpg" alt="National radar for the lower 48 with warning types listed across the top" width="1024" height="600" loading="lazy"></div><figcaption>National radar for the lower 48.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/11b-surface-map.jpg" alt="The national surface map with fronts, highs and lows, and areas of rain and snow" width="1024" height="600" loading="lazy"></div><figcaption>The surface analysis: fronts, highs and lows, and where rain and snow are falling.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/10a-storm-mode-local-radar.jpg" alt="Local radar for Melbourne, Florida, showing rain over the Florida peninsula" width="1024" height="600" loading="lazy"></div><figcaption>Local radar, here from Melbourne, Florida.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/10b-storm-mode-station-plots.jpg" alt="Station plots across Florida and the Gulf Coast showing temperature, dew point, wind and pressure" width="1024" height="600" loading="lazy"></div><figcaption>Station plots: temperature, dew point, wind and pressure at each reporting station.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/23-500mb-vorticity.jpg" alt="The 500 mb chart of upper-level winds and vorticity over North America" width="1024" height="600" loading="lazy"></div><figcaption>The 500 mb chart: the upper-level winds and spin that steer storms.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/22-radiosonde-gray-me.jpg" alt="A weather balloon sounding from Gray, Maine, with a pinch-to-zoom hint" width="1024" height="600" loading="lazy"></div><figcaption>A weather balloon sounding from Gray, Maine. Pinch to zoom into the full chart.</figcaption></figure>
+          <figure class="slide"><div class="dev"><img src="img/11-choose-images.jpg" alt="The Choose Images screen with twelve products, including satellite, radiosonde, national radar, 500 mb vorticity, lightning and storm reports" width="1024" height="600" loading="lazy"></div><figcaption>Choose from twelve: satellite, national radar, lightning, storm reports, 500 mb vorticity, weather balloon soundings and more.</figcaption></figure>
+        </div>
+        <div class="carbar">
+          <button type="button" class="cbtn" data-dir="-1" aria-label="Previous image">&#8592;</button>
+          <span class="count" aria-live="polite">1 of 9</span>
+          <button type="button" class="cbtn" data-dir="1" aria-label="Next image">&#8594;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="interesting">
+    <div class="wrap sec flip">
+      <div class="trio">
+        <figure><div class="dev"><img src="img/09-interesting-weather.jpg" alt="The Interesting Weather list ranking six events, led by flooding near Brevard County, Florida, with national alert and outlook maps beside it" width="1024" height="600" loading="lazy"></div><figcaption>Interesting Weather ranks what's happening across the country.</figcaption></figure>
+        <figure><div class="dev"><img src="img/10-storm-mode-statement.jpg" alt="Storm mode title page: Flooding near Brevard County, Florida, five flood warnings, with a map of the warning area" width="1024" height="600" loading="lazy"></div><figcaption>Storm mode opens on the event.</figcaption></figure>
+        <figure><div class="dev"><img src="img/10a-storm-mode-local-radar.jpg" alt="Melbourne, Florida radar centered on the flooding area" width="1024" height="600" loading="lazy"></div><figcaption>Then its radar, centered on it.</figcaption></figure>
+      </div>
+      <div class="txt">
+        <h2>Always watching for weather worth seeing</h2>
+        <p>Tap Interesting to see the notable weather happening across the country right now: tornado and severe warnings, flooding, winter storms, wildfire smoke.</p>
+        <p>Pick one and the whole display turns to it, with radar, lightning, satellite, the readings around it and the official statements to read.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="extremes">
+    <div class="wrap sec">
+      <div class="txt">
+        <h2>Where it's hottest, coldest, windiest and wettest right now</h2>
+        <p>Tap Extremes and The Weather Observer scans the lower 48, and finds: the warmest and coldest readings, the strongest gust and the heaviest rain.</p>
+        <p>A 70 mph gust on a Colorado pass, 84°F in Naples, Florida, on the same December afternoon.</p>
+        <a class="more" href="#right-now">See the latest extremes map</a>
+      </div>
+      <figure><div class="dev"><img src="img/12-national-extremes.jpg" alt="National Extremes: warmest 84.0 degrees at Naples, Florida, coldest 10.4 at Berthoud Pass, Colorado, peak gust 70 miles per hour at Dakota Hill, Colorado, from 2,322 stations" width="1024" height="600" loading="lazy"></div><figcaption>National Extremes: 2,322 stations scanned in the past two hours.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band alt" id="weather-now">
+    <div class="wrap stackd">
+      <div class="txt">
+        <h2>Then see it on camera</h2>
+        <p>The Weather Observer can show you more than 20,000 public weather cameras, and we're adding more. Filter them to find the dramatic weather happening right now:</p>
+        <ul class="kinds" aria-label="What Weather Now looks for">
+          <li>Sunrise and sunset</li><li>Thunderstorms</li><li>Fog</li><li>Snow falling</li><li>Unusual snow</li><li>Flooding</li><li>Smoke</li>
+        </ul>
+        <p>Just the other day I watched flooding rains, a rainbow beside a thunderstorm, early-season snow falling in the mountains, and a gorgeous sunset over a national park.</p>
+      </div>
+      <div class="pair">
+        <figure><div class="dev"><img src="img/04b-weather-now-8-sunsets.jpg" alt="Weather Now showing eight cameras with a sunset: Hull and Boston, Massachusetts, Bolton, Vermont, Portsmouth, New Hampshire and Waterville, Maine" width="1024" height="600" loading="lazy"></div><figcaption>Sunset now: eight cameras across New England.</figcaption></figure>
+        <figure><div class="dev"><img src="img/06-camera-preview-belmar-sunset.jpg" alt="A camera map of the New Jersey shore with a preview of a sunset over the Shark River marina at Belmar" width="1024" height="600" loading="lazy"></div><figcaption>Tap a camera on the map for a preview. Shark River at Belmar, New Jersey.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="share">
+    <div class="wrap sec">
+      <div class="txt">
+        <h2>Share what you see</h2>
+        <p>Circle the storm, add an arrow, and send it by email or to your phone, or post it to The Weather Observer's Facebook and Instagram pages, where owners share what they see.</p>
+        <p>Away from home? Remote View brings your display's pictures to your phone.</p>
+      </div>
+      <figure><div class="dev"><img src="img/14-share-drawing.jpg" alt="The drawing screen: a yellow circle around the Colorado extremes and a red arrow to Naples, Florida, on the National Extremes map" width="1024" height="600" loading="lazy"></div><figcaption>Draw on any image, then send it.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band paper" id="barograph">
+    <div class="wrap sec flip">
+      <figure><div class="dev"><img src="img/02-main-vintage.jpg" alt="A seven-day barograph on vintage yellow chart paper, pressure 30.01 inches and rising, with a deep dip on Monday" width="1024" height="600" loading="lazy"></div><figcaption>Seven days of pressure in Portland, Maine, on the vintage chart. Monday's storm is the deep dip.</figcaption></figure>
+      <div class="txt">
+        <h2>A barometer for your home</h2>
+        <p>The Weather Observer's barometer is a nod to the decorative barometers that once hung in so many homes. Watch the air pressure fall as a storm approaches, on a modern chart or one drawn like a vintage paper chart, and compare it with anywhere else.</p>
+        <a class="more" href="#right-now">See today's trace from Portland</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="places">
+    <div class="wrap sec flip">
+      <figure><div class="dev"><img src="img/07-station-sheet-mount-washington.jpg" alt="Mount Washington, New Hampshire: 16 degrees, wind west 52 gusting 62, freezing fog and blowing snow, visibility zero, with a 24-hour temperature graph" width="1024" height="600" loading="lazy"></div><figcaption>Mount Washington: 16°F, gusts to 62 mph, freezing fog.</figcaption></figure>
+      <div class="txt">
+        <h2>Your places, always on the screen</h2>
+        <p>Keep three weather stations across the top: home, a vacation spot, family in another state, even an ocean buoy. Tap one for its last 24 hours as a table or graphs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="yours">
+    <div class="wrap sec">
+      <div class="txt">
+        <h2>Make it yours</h2>
+        <p>Five looks: Classic, Color-coded and Bold Tiles in light or dark, Storm Glass for night, and Brass Instrument with its aneroid dial. Choose which images rotate through the day.</p>
+      </div>
+      <figure><div class="dev"><img src="img/18-themes-page.jpg" alt="The Themes page with five looks: Classic, Color-coded, Bold Tiles, Storm Glass and Brass Instrument" width="1024" height="600" loading="lazy"></div><figcaption>The Themes page.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap facts">
+      <div>
+        <h3>Built to run on its own</h3>
+        <p>The Weather Observer refreshes everything on its own schedule and keeps the last good picture up while the next one loads.</p>
+      </div>
+      <div>
+        <h3>What it is, and what it isn't</h3>
+        <p>A 10-inch touchscreen display, not a backyard weather station. Its sensor measures air pressure for the barograph at your location. Everything else comes from official public sources to keep you up to date on any interesting or extreme weather.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper" id="order">
+    <div class="wrap order">
+      <div>
+        <h2>Put the weather on your shelf</h2>
+      </div>
+      <div>
+        <div class="big">$349</div>
+        <p style="margin:6px 0 18px">plus $15 shipping</p>
+        <a class="btn" href="https://sites.google.com/view/theweatherobserver/pricing">Order now</a>
+        <a class="btn line" style="margin-left:8px" href="#before-you-buy">Questions first?</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="v-right-now" class="view" hidden>
+  <section class="band paper">
+    <div class="wrap">
+      <h1>From The Weather Observer, right now</h1>
+      <p class="lead" style="margin-top:18px">Two images The Weather Observer's server makes through the day. This page checks for new ones every five minutes.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap now">
+      <div class="card">
+        <div class="hd"><h3>Barograph trace, Portland, Maine</h3><span data-checked></span></div>
+        <img data-live="https://weatherobserver.duckdns.org/baro_trace.png" data-fallback="img/baro-snapshot.png" alt="The latest barograph trace from The Weather Observer in Portland, Maine, over the past two and a half days" width="1250" height="600">
+        <p class="note" hidden>The latest trace didn't load just now, so this is a saved copy from December 10 at 8:09 am.</p>
+      </div>
+      <div class="card">
+        <div class="hd"><h3>National extremes, past two hours</h3><span data-checked></span></div>
+        <img data-live="https://weatherobserver.duckdns.org/extremes_station_map_resized.png" data-fallback="img/extremes-snapshot.png" alt="The latest map of temperature extremes, peak gust and heaviest hourly rain across the lower 48" width="1024" height="520">
+        <p class="note" hidden>The latest map didn't load just now, so this is a saved copy from December 10 at 8:01 am.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="v-before-you-buy" class="view" hidden>
+  <section class="band paper">
+    <div class="wrap"><h1>Before you buy</h1></div>
+  </section>
+  <section class="band">
+    <div class="wrap qa">
+      <h3 style="margin-top:0">Is it a weather station?</h3>
+      <p>No. It's a 10-inch touchscreen display. Its sensor measures air pressure for the barograph at your location. Everything else comes from official public sources and public weather cameras, to keep you up to date on any interesting or extreme weather.</p>
+      <h3>What does it need?</h3>
+      <p>A power outlet and home Wi-Fi. It stands on a shelf or desk; there's nothing to mount outside.</p>
+      <h3>Is there a subscription?</h3>
+      <p>No. You pay $349 plus $15 shipping once.</p>
+      <h3>Where does it work?</h3>
+      <p>Anywhere you have home Wi-Fi. You choose any three weather stations to keep on the screen; the national maps, cameras and Interesting Weather cover the United States.</p>
+      <h3>Will it keep working?</h3>
+      <p>It refreshes everything on its own schedule and keeps the last good picture up while the next one loads. Software updates are included.</p>
+      <h3>Questions?</h3>
+      <p>Email <a href="mailto:observeweather@gmail.com">observeweather@gmail.com</a>.</p>
+      <p style="margin-top:28px"><a class="btn" href="https://sites.google.com/view/theweatherobserver/pricing">Order now</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <strong>The Weather Observer</strong><br>
+      Questions: observeweather@gmail.com
+    </div>
+    <nav aria-label="Social">
+      <a href="https://www.facebook.com/profile.php?id=61551770575775">Facebook</a>
+      <a href="https://www.instagram.com/theweatherobserver/">Instagram</a>
+      <a href="https://www.tiktok.com/@theweatherobserver">TikTok</a>
+    </nav>
+    <nav aria-label="Pages">
+      <a href="#home">Home</a>
+      <a href="#right-now">Right now</a>
+      <a href="#before-you-buy">Before you buy</a>
+      <a href="https://sites.google.com/view/theweatherobserver/pricing">Order</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const views = ['home', 'right-now', 'before-you-buy'];
+  const links = document.querySelectorAll('.top nav a[data-view]');
+  let timer = null;
+
+  const loadLive = () => {
+    const t = Date.now();
+    const when = new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+    document.querySelectorAll('img[data-live]').forEach(img => {
+      const note = img.parentElement.querySelector('.note');
+      const stamp = img.parentElement.querySelector('[data-checked]');
+      img.onload = () => {
+        if (img.dataset.usingFallback) return;
+        stamp.textContent = 'Checked ' + when;
+        note.hidden = true;
+      };
+      img.onerror = () => {
+        img.dataset.usingFallback = '1';
+        img.onerror = null;
+        img.src = img.dataset.fallback;
+        stamp.textContent = 'Saved copy';
+        note.hidden = false;
+      };
+      if (!img.dataset.usingFallback) img.src = img.dataset.live + '?t=' + t;
+    });
+  };
+
+  const show = () => {
+    const h = location.hash.slice(1);
+    const view = views.includes(h) ? h : 'home';
+    views.forEach(v => { document.getElementById('v-' + v).hidden = v !== view; });
+    links.forEach(a => { if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    clearInterval(timer);
+    if (view === 'right-now') { loadLive(); timer = setInterval(loadLive, 5 * 60 * 1000); }
+    if (view !== 'home' || !h || h === 'home') window.scrollTo(0, 0);
+    else { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+  };
+
+
+  const track = document.querySelector('.track');
+  if (track) {
+    const slidesEl = [...track.children];
+    const count = document.querySelector('.count');
+    const idx = () => Math.round(track.scrollLeft / (track.clientWidth + 24));
+    const go = i => { const n = (i + slidesEl.length) % slidesEl.length; track.scrollTo({left: n * (track.clientWidth + 24)}); };
+    track.addEventListener('scroll', () => { count.textContent = (idx() + 1) + ' of ' + slidesEl.length; }, {passive: true});
+    document.querySelectorAll('.cbtn').forEach(b => b.addEventListener('click', () => { stop(); go(idx() + Number(b.dataset.dir)); }));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(idx() + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    let auto = null;
+    const stop = () => { clearInterval(auto); auto = null; };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      auto = setInterval(() => { if (!document.getElementById('v-home').hidden) go(idx() + 1); }, 6000);
+      track.addEventListener('pointerdown', stop);
+    }
+  }
+
+  window.addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
