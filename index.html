@@ -48,11 +48,13 @@ p{margin:0 0 14px;max-width:62ch}
 .btn:hover{filter:brightness(1.08)}
 .btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.dev{background:#0e0f11;border-radius:16px;padding:clamp(6px,1vw,12px);box-shadow:0 1px 0 #3a3d42 inset,0 18px 30px -18px rgba(0,0,0,.55)}
-.dev img{border-radius:5px;width:100%;aspect-ratio:1024/600;object-fit:cover}
-.stand{position:relative;padding-bottom:26px}
-.stand::after{content:"";position:absolute;left:30%;right:30%;bottom:8px;height:18px;background:linear-gradient(#26292d,#0e0f11);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
-.shelf{height:14px;background:linear-gradient(#3a2a1a,#5a4128);border-radius:2px;box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
+.dev{background:#0b0c0e;border-radius:8px;padding:clamp(4px,.6vw,8px) clamp(4px,.6vw,8px) clamp(7px,1vw,13px);box-shadow:0 1px 0 #34373c inset,0 14px 24px -16px rgba(0,0,0,.55)}
+.dev img{border-radius:2px;width:100%;aspect-ratio:1024/600;object-fit:cover}
+.unit{position:relative;padding-bottom:14px;isolation:isolate}
+.unit::before,.unit::after{content:"";position:absolute;bottom:2px;width:clamp(16px,2.6%,26px);height:14px;background:linear-gradient(#1c1e21,#08090a);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.unit::before{left:9%}
+.unit::after{right:9%}
+.unit .floor{position:absolute;left:4%;right:4%;bottom:0;height:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);z-index:-1}
 figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .paper figcaption{color:#3d3a2c}
 .hero{position:relative;overflow:hidden}
@@ -84,6 +86,12 @@ figcaption{font-size:14px;color:var(--soft);margin-top:10px}
 .cbtn:hover{background:var(--ink);color:var(--bg)}
 .cbtn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .count{min-width:5em;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px);align-items:start}
+.half h2{font-size:clamp(26px,2.4vw,34px);margin-bottom:14px}
+.half p{font-size:16px}
+.half figure{margin-top:18px}
+.half .more{display:inline-block;margin-top:14px}
+.half .car{margin-top:18px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .trio figure:first-child{grid-column:1/-1}
@@ -113,7 +121,7 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
 .qa h3{margin:34px 0 8px}
 .qa p{font-size:17px}
 @media(max-width:900px){
-.hero .wrap,.sec,.sec.flip,.order{grid-template-columns:minmax(0,1fr)}
+.hero .wrap,.sec,.sec.flip,.order,.duo{grid-template-columns:minmax(0,1fr)}
 .sec.flip .txt{order:0}
 .facts{grid-template-columns:minmax(0,1fr)}
 }
@@ -166,22 +174,20 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
         </div>
       </div>
       <figure>
-        <div class="stand"><div class="dev"><img src="img/05-camera-slide-chicago.jpg" alt="The Weather Observer showing the Chicago skyline from a Lake Michigan camera, with a map marking the camera's location beside it" width="1024" height="600"></div></div>
-        <div class="shelf"></div>
+        <div class="unit"><span class="floor"></span><div class="dev"><img src="img/05-camera-slide-chicago.jpg" alt="The Weather Observer showing the Chicago skyline from a Lake Michigan camera, with a map marking the camera's location beside it" width="1024" height="600"></div></div>
         <figcaption>The Chicago skyline from a NOAA Great Lakes camera, with its location map and the picture's time.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="band" id="maps">
-    <div class="wrap stackd">
-      <div class="txt">
+    <div class="wrap duo">
+      <div class="half">
         <h2>See what meteorologists are watching</h2>
-        <p>The Weather Observer rotates through the maps and images NWS meteorologists use to size up the weather right now: radar, satellite, lightning, the surface analysis, station plots, upper-air charts and weather balloon soundings. Choose the ones you want from twelve national and local products.</p>
+        <p>The Weather Observer rotates through the maps and images meteorologists use to size up the weather right now: radar, satellite, lightning, the surface analysis, station plots, upper-air charts and weather balloon soundings. Choose the ones you want from twelve national and local products.</p>
         <p>Read every active alert and the outlooks too, and what NWS meteorologists are thinking about today's storms.</p>
-      </div>
-      <div class="car" aria-roledescription="carousel" aria-label="Maps and images on The Weather Observer">
-        <div class="track" tabindex="0">
+        <div class="car" aria-roledescription="carousel" aria-label="Maps and images on The Weather Observer">
+          <div class="track" tabindex="0">
           <figure class="slide"><div class="dev"><img src="img/21-satellite-night.jpg" alt="GOES-East satellite image of North America at night, with city lights showing beneath the clouds" width="1024" height="600" loading="lazy"></div><figcaption>Satellite, here at night with city lights showing beneath the clouds.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/25-regional-satellite-northeast.jpg" alt="A frame of the regional satellite loop over the northeastern United States at night, with city lights beneath the clouds" width="1024" height="600" loading="lazy"></div><figcaption>The regional satellite loop, here over the Northeast.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/20-national-radar.jpg" alt="National radar for the lower 48 with warning types listed across the top" width="1024" height="600" loading="lazy"></div><figcaption>National radar for the lower 48.</figcaption></figure>
@@ -191,44 +197,46 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
           <figure class="slide"><div class="dev"><img src="img/23-500mb-vorticity.jpg" alt="The 500 mb chart of upper-level winds and vorticity over North America" width="1024" height="600" loading="lazy"></div><figcaption>The 500 mb chart: the upper-level winds and spin that steer storms.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/22-radiosonde-gray-me.jpg" alt="A weather balloon sounding from Gray, Maine, with a pinch-to-zoom hint" width="1024" height="600" loading="lazy"></div><figcaption>A weather balloon sounding from Gray, Maine. Pinch to zoom into the full chart.</figcaption></figure>
           <figure class="slide"><div class="dev"><img src="img/11-choose-images.jpg" alt="The Choose Images screen with twelve products, including satellite, radiosonde, national radar, 500 mb vorticity, lightning and storm reports" width="1024" height="600" loading="lazy"></div><figcaption>Choose from twelve: satellite, national radar, lightning, storm reports, 500 mb vorticity, weather balloon soundings and more.</figcaption></figure>
-        </div>
-        <div class="carbar">
-          <button type="button" class="cbtn" data-dir="-1" aria-label="Previous image">&#8592;</button>
-          <span class="count" aria-live="polite">1 of 9</span>
-          <button type="button" class="cbtn" data-dir="1" aria-label="Next image">&#8594;</button>
+          </div>
+          <div class="carbar">
+            <button type="button" class="cbtn" data-dir="-1" aria-label="Previous image">&#8592;</button>
+            <span class="count" aria-live="polite">1 of 9</span>
+            <button type="button" class="cbtn" data-dir="1" aria-label="Next image">&#8594;</button>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="band alt" id="interesting">
-    <div class="wrap sec flip">
-      <div class="trio">
-        <figure><div class="dev"><img src="img/09-interesting-weather.jpg" alt="The Interesting Weather list ranking six events, led by flooding near Brevard County, Florida, with national alert and outlook maps beside it" width="1024" height="600" loading="lazy"></div><figcaption>Interesting Weather ranks what's happening across the country.</figcaption></figure>
-        <figure><div class="dev"><img src="img/10-storm-mode-statement.jpg" alt="Storm mode title page: Flooding near Brevard County, Florida, five flood warnings, with a map of the warning area" width="1024" height="600" loading="lazy"></div><figcaption>Storm mode opens on the event.</figcaption></figure>
-        <figure><div class="dev"><img src="img/10a-storm-mode-local-radar.jpg" alt="Melbourne, Florida radar centered on the flooding area" width="1024" height="600" loading="lazy"></div><figcaption>Then its radar, centered on it.</figcaption></figure>
-      </div>
-      <div class="txt">
+      <div class="half" id="interesting">
         <h2>Always watching for weather worth seeing</h2>
         <p>Tap Interesting to see the notable weather happening across the country right now: tornado and severe warnings, flooding, winter storms, wildfire smoke.</p>
         <p>Pick one and the whole display turns to it, with radar, lightning, satellite, the readings around it and the official statements to read.</p>
+        <figure><div class="dev"><img src="img/09-interesting-weather.jpg" alt="The Interesting Weather list ranking six events, led by flooding near Brevard County, Florida, with national alert and outlook maps beside it" width="1024" height="600" loading="lazy"></div><figcaption>Interesting Weather ranks what's happening across the country.</figcaption></figure>
+        <div class="pair">
+          <figure><div class="dev"><img src="img/10-storm-mode-statement.jpg" alt="Storm mode title page: Flooding near Brevard County, Florida, five flood warnings, with a map of the warning area" width="1024" height="600" loading="lazy"></div><figcaption>Storm mode opens on the event.</figcaption></figure>
+          <figure><div class="dev"><img src="img/10a-storm-mode-local-radar.jpg" alt="Melbourne, Florida radar centered on the flooding area" width="1024" height="600" loading="lazy"></div><figcaption>Then its radar, centered on it.</figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="extremes">
-    <div class="wrap sec">
-      <div class="txt">
+  <section class="band alt">
+    <div class="wrap duo">
+      <div class="half" id="extremes">
         <h2>Where it's hottest, coldest, windiest and wettest right now</h2>
         <p>Tap Extremes and The Weather Observer scans the lower 48, and finds: the warmest and coldest readings, the strongest gust and the heaviest rain.</p>
         <p>A 70 mph gust on a Colorado pass, 84°F in Naples, Florida, on the same December afternoon.</p>
+        <figure><div class="dev"><img src="img/12-national-extremes.jpg" alt="National Extremes: warmest 84.0 degrees at Naples, Florida, coldest 10.4 at Berthoud Pass, Colorado, peak gust 70 miles per hour at Dakota Hill, Colorado, from 2,322 stations" width="1024" height="600" loading="lazy"></div><figcaption>National Extremes: 2,322 stations scanned in the past two hours.</figcaption></figure>
         <a class="more" href="#right-now">See the latest extremes map</a>
       </div>
-      <figure><div class="dev"><img src="img/12-national-extremes.jpg" alt="National Extremes: warmest 84.0 degrees at Naples, Florida, coldest 10.4 at Berthoud Pass, Colorado, peak gust 70 miles per hour at Dakota Hill, Colorado, from 2,322 stations" width="1024" height="600" loading="lazy"></div><figcaption>National Extremes: 2,322 stations scanned in the past two hours.</figcaption></figure>
+      <div class="half" id="share">
+        <h2>Share what you see</h2>
+        <p>Circle the storm, add an arrow, and send it by email or to your phone, or post it to The Weather Observer's Facebook and Instagram pages, where owners share what they see.</p>
+        <p>Away from home? Remote View brings your display's pictures to your phone.</p>
+        <figure><div class="dev"><img src="img/14-share-drawing.jpg" alt="The drawing screen: a yellow circle around the Colorado extremes and a red arrow to Naples, Florida, on the National Extremes map" width="1024" height="600" loading="lazy"></div><figcaption>Draw on any image, then send it.</figcaption></figure>
+      </div>
     </div>
   </section>
 
-  <section class="band alt" id="weather-now">
+  <section class="band" id="weather-now">
     <div class="wrap stackd">
       <div class="txt">
         <h2>Then see it on camera</h2>
@@ -245,34 +253,18 @@ footer a{text-decoration-color:var(--soft);text-underline-offset:3px}
     </div>
   </section>
 
-  <section class="band" id="share">
-    <div class="wrap sec">
-      <div class="txt">
-        <h2>Share what you see</h2>
-        <p>Circle the storm, add an arrow, and send it by email or to your phone, or post it to The Weather Observer's Facebook and Instagram pages, where owners share what they see.</p>
-        <p>Away from home? Remote View brings your display's pictures to your phone.</p>
-      </div>
-      <figure><div class="dev"><img src="img/14-share-drawing.jpg" alt="The drawing screen: a yellow circle around the Colorado extremes and a red arrow to Naples, Florida, on the National Extremes map" width="1024" height="600" loading="lazy"></div><figcaption>Draw on any image, then send it.</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="band paper" id="barograph">
-    <div class="wrap sec flip">
-      <figure><div class="dev"><img src="img/02-main-vintage.jpg" alt="A seven-day barograph on vintage yellow chart paper, pressure 30.01 inches and rising, with a deep dip on Monday" width="1024" height="600" loading="lazy"></div><figcaption>Seven days of pressure in Portland, Maine, on the vintage chart. Monday's storm is the deep dip.</figcaption></figure>
-      <div class="txt">
+  <section class="band paper">
+    <div class="wrap duo">
+      <div class="half" id="barograph">
         <h2>A barometer for your home</h2>
         <p>The Weather Observer's barometer is a nod to the decorative barometers that once hung in so many homes. Watch the air pressure fall as a storm approaches, on a modern chart or one drawn like a vintage paper chart, and compare it with anywhere else.</p>
+        <figure><div class="dev"><img src="img/02-main-vintage.jpg" alt="A seven-day barograph on vintage yellow chart paper, pressure 30.01 inches and rising, with a deep dip on Monday" width="1024" height="600" loading="lazy"></div><figcaption>Seven days of pressure in Portland, Maine. Monday's storm is the deep dip.</figcaption></figure>
         <a class="more" href="#right-now">See today's trace from Portland</a>
       </div>
-    </div>
-  </section>
-
-  <section class="band alt" id="places">
-    <div class="wrap sec flip">
-      <figure><div class="dev"><img src="img/07-station-sheet-mount-washington.jpg" alt="Mount Washington, New Hampshire: 16 degrees, wind west 52 gusting 62, freezing fog and blowing snow, visibility zero, with a 24-hour temperature graph" width="1024" height="600" loading="lazy"></div><figcaption>Mount Washington: 16°F, gusts to 62 mph, freezing fog.</figcaption></figure>
-      <div class="txt">
+      <div class="half" id="places">
         <h2>Your places, always on the screen</h2>
         <p>Keep three weather stations across the top: home, a vacation spot, family in another state, even an ocean buoy. Tap one for its last 24 hours as a table or graphs.</p>
+        <figure><div class="dev"><img src="img/07-station-sheet-mount-washington.jpg" alt="Mount Washington, New Hampshire: 16 degrees, wind west 52 gusting 62, freezing fog and blowing snow, visibility zero, with a 24-hour temperature graph" width="1024" height="600" loading="lazy"></div><figcaption>Mount Washington: 16°F, gusts to 62 mph, freezing fog.</figcaption></figure>
       </div>
     </div>
   </section>
